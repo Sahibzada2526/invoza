@@ -6,6 +6,8 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const path = require('path');
 
+dotenv.config();
+
 const authRoutes = require('./routes/auth');
 const invoiceRoutes = require('./routes/invoices');
 const trashRoutes = require('./routes/trash');
@@ -15,12 +17,37 @@ const settingsRoutes = require('./routes/settings');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-dotenv.config();
+// Cached MongoDB connection for serverless
+let cachedConnectionPromise = null;
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI)
-.then(() => console.log('MongoDB connected'))
-.catch(err => console.error('MongoDB connection error:', err));
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+  if (!cachedConnectionPromise) {
+    cachedConnectionPromise = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000,
+    }).then(mongooseInstance => {
+      console.log('MongoDB connected');
+      return mongooseInstance;
+    }).catch(err => {
+      cachedConnectionPromise = null; // Clear cached promise on failure so next request retries
+      console.error('MongoDB connection error:', err);
+      throw err;
+    });
+  }
+  await cachedConnectionPromise;
+}
+
+// Middleware to ensure DB connection for all /api requests
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(503).json({ success: false, status: 'not connected' });
+  }
+});
 
 // Middleware
 const allowedOrigins = [
@@ -71,4 +98,9 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, error: 'Server error' });
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) {
+  connectDB().catch(() => {});
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;
