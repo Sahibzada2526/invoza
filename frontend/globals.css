@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F6F8F6;
+    --fg: #0F172A;
+    --muted: #606F86;
+    --border: #E2E8F0;
+    --accent: #047857;
+    --accent-hover: #065F46;
+    --accent-light: #D1FAE5;
+  }
+
+  .dark {
+    --bg: #0F172A;
+    --fg: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #334155;
+    --accent: #34D399;
+    --accent-hover: #6EE7B7;
+    --accent-light: #064E3B;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.2s, color 0.2s;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .accent-emerald { --accent: #047857; --accent-hover: #065F46; --accent-light: #D1FAE5; }
+  .dark .accent-emerald { --accent: #34D399; --accent-hover: #6EE7B7; --accent-light: #064E3B; }
+  .accent-indigo { --accent: #4F46E5; --accent-hover: #4338CA; --accent-light: #E0E7FF; }
+  .dark .accent-indigo { --accent: #818CF8; --accent-hover: #A5B4FC; --accent-light: #1E1B4B; }
+  .accent-blue { --accent: #2563EB; --accent-hover: #1D4ED8; --accent-light: #DBEAFE; }
+  .dark .accent-blue { --accent: #60A5FA; --accent-hover: #93C5FD; --accent-light: #1E3A5F; }
+  .accent-violet { --accent: #7C3AED; --accent-hover: #6D28D9; --accent-light: #EDE9FE; }
+  .dark .accent-violet { --accent: #A78BFA; --accent-hover: #C4B5FD; --accent-light: #2E1065; }
+  .accent-coral { --accent: #F43F5E; --accent-hover: #E11D48; --accent-light: #FFE4E6; }
+  .dark .accent-coral { --accent: #FB7185; --accent-hover: #FDA4AF; --accent-light: #4C0519; }
+}
+
+/* Utility classes that use CSS variables */
+.bg-accent { background-color: var(--accent); }
+.bg-accent-hover:hover { background-color: var(--accent-hover); }
+.text-accent { color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+.focus-accent:focus { outline-color: var(--accent); }
+.ring-accent { --tw-ring-color: var(--accent); }
+.bg-accent-light { background-color: var(--accent-light); }
+
+/* Utility classes that use CSS variables */
+.bg-accent { background-color: var(--accent); }
+.bg-accent-hover:hover { background-color: var(--accent-hover); }
+.text-accent { color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+.focus-accent:focus { outline-color: var(--accent); }
+.ring-accent { --tw-ring-color: var(--accent); }
+.bg-accent-light { background-color: var(--accent-light); }
